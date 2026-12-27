@@ -1,0 +1,6 @@
+package_id,destination,duration,price,available_seats
+PKG101,Goa,4,12000.0,8
+PKG102,Manali,5,15000.0,7
+PKG103,Kerala,6,18000.0,2
+PKG104,Jaipur,3,9000.0,17
+PKG105,Ladakh,7,25000.0,3

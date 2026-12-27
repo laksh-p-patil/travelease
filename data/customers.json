@@ -1,0 +1,22 @@
+{
+    "CUST01": {
+        "customer_id": "CUST01",
+        "name": "Aarav Sharma",
+        "contact": "9000000001"
+    },
+    "CUST02": {
+        "customer_id": "CUST02",
+        "name": "Diya Nair",
+        "contact": "9000000002"
+    },
+    "CUST03": {
+        "customer_id": "CUST03",
+        "name": "Rohan Verma",
+        "contact": "9000000003"
+    },
+    "CUST04": {
+        "customer_id": "CUST04",
+        "name": "Meera Iyer",
+        "contact": "9000000004"
+    }
+}

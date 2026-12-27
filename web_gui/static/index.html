@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelEase — Travel Booking & Tourism Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation (Clear A / B / C / D Demarcation) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">TE</div>
+        <div>
+          <h1>TravelEase</h1>
+          <p>Tourism Management</p>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-tab="part-a">
+          <span class="part-badge">Part A</span>
+          <span>Travel Packages</span>
+        </button>
+        <button class="nav-item" data-tab="part-b">
+          <span class="part-badge">Part B</span>
+          <span>Booking Management</span>
+        </button>
+        <button class="nav-item" data-tab="part-c">
+          <span class="part-badge">Part C</span>
+          <span>Tourism Analytics</span>
+        </button>
+        <button class="nav-item" data-tab="part-d">
+          <span class="part-badge">Part D</span>
+          <span>Reports &amp; Data</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-load-demo" class="btn btn-accent full-width">
+          Load Sample Demo Data
+        </button>
+        <p class="hint">Populates sample packages, customers &amp; multi-month bookings for quick judging.</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Summary KPI Bar -->
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Part A — Travel Package Management</h2>
+          <p id="page-subtitle">Add, display, search, update, and filter travel packages by budget or seat availability.</p>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-pill">
+            <span class="kpi-label">Packages</span>
+            <strong id="kpi-packages">0</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label">Customers</span>
+            <strong id="kpi-customers">0</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label">Confirmed Bookings</span>
+            <strong id="kpi-bookings">0</strong>
+          </div>
+          <div class="kpi-pill accent">
+            <span class="kpi-label">Total Revenue</span>
+            <strong id="kpi-revenue">INR 0.00</strong>
+          </div>
+        </div>
+      </header>
+
+      <!-- Toast Notification Banner -->
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- ================================================================== -->
+      <!-- PART A: TRAVEL PACKAGE MANAGEMENT                                  -->
+      <!-- ================================================================== -->
+      <section id="tab-part-a" class="tab-panel active">
+        <div class="grid-2">
+          <!-- A.1 Add Package -->
+          <div class="card">
+            <div class="card-header">
+              <span class="subpart-tag">A.1</span>
+              <h3>Add Travel Package</h3>
+            </div>
+            <form id="form-add-package" class="form-grid">
+              <div class="field">
+                <label for="pkg-id">Package ID</label>
+                <input id="pkg-id" type="text" pattern="[A-Za-z0-9]+" title="Letters and numbers only" placeholder="e.g. PKG106" required />
+              </div>
+              <div class="field">
+                <label for="pkg-dest">Destination</label>
+                <input id="pkg-dest" type="text" placeholder="e.g. Coorg" required />
+              </div>
+              <div class="field">
+                <label for="pkg-duration">Duration (Days)</label>
+                <input id="pkg-duration" type="number" min="1" placeholder="e.g. 4" required />
+              </div>
+              <div class="field">
+                <label for="pkg-price">Price per Person (INR)</label>
+                <input id="pkg-price" type="number" min="0" step="0.01" placeholder="e.g. 11500" required />
+              </div>
+              <div class="field">
+                <label for="pkg-seats">Available Seats</label>
+                <input id="pkg-seats" type="number" min="0" placeholder="e.g. 12" required />
+              </div>
+              <div class="field align-end">
+                <button type="submit" class="btn btn-primary full-width">Add Package</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- A.4 Update Package -->
+          <div class="card">
+            <div class="card-header">
+              <span class="subpart-tag">A.4</span>
+              <h3>Update Package Details</h3>
+            </div>
+            <form id="form-update-package" class="form-grid">
+              <div class="field">
+                <label for="upd-pkg-id">Package ID to Update</label>
+                <input id="upd-pkg-id" type="text" placeholder="Click 'Edit' below or type ID" required />
+              </div>
+              <div class="field">
+                <label for="upd-pkg-dest">New Destination</label>
+                <input id="upd-pkg-dest" type="text" placeholder="Leave blank to keep" />
+              </div>
+              <div class="field">
+                <label for="upd-pkg-duration">New Duration (Days)</label>
+                <input id="upd-pkg-duration" type="number" min="1" placeholder="Optional" />
+              </div>
+              <div class="field">
+                <label for="upd-pkg-price">New Price (INR)</label>
+                <input id="upd-pkg-price" type="number" min="0" step="0.01" placeholder="Optional" />
+              </div>
+              <div class="field">
+                <label for="upd-pkg-seats">New Available Seats</label>
+                <input id="upd-pkg-seats" type="number" min="0" placeholder="Optional" />
+              </div>
+              <div class="field align-end">
+                <button type="submit" class="btn btn-secondary full-width">Update Package</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- A.3 Search, A.5 Budget Filter, A.6 Limited Availability -->
+        <div class="card">
+          <div class="card-header between">
+            <div class="header-left">
+              <span class="subpart-tag">A.2 / A.3 / A.5 / A.6</span>
+              <h3>Travel Packages Directory &amp; Filters</h3>
+            </div>
+            <button id="btn-reset-pkg-filters" class="btn btn-ghost">Show All (A.2)</button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-group">
+              <label>[A.3] Search by ID or Destination</label>
+              <div class="inline-row">
+                <input id="search-pkg-input" type="text" placeholder="e.g. Goa or PKG101" />
+                <button id="btn-search-pkg" class="btn btn-primary">Search</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label>[A.5] Filter Within Budget (INR)</label>
+              <div class="inline-row">
+                <input id="budget-pkg-input" type="number" min="0" placeholder="e.g. 15000" />
+                <button id="btn-budget-pkg" class="btn btn-secondary">Apply Budget</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label>[A.6] Limited Availability (&le; Seats)</label>
+              <div class="inline-row">
+                <input id="limited-pkg-input" type="number" min="1" value="5" />
+                <button id="btn-limited-pkg" class="btn btn-warning">Find Limited</button>
+              </div>
+            </div>
+          </div>
+
+          <p id="pkg-filter-status" class="status-note">Showing all travel packages.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Package ID</th>
+                  <th>Destination</th>
+                  <th>Duration</th>
+                  <th>Price (INR)</th>
+                  <th>Available Seats</th>
+                  <th>Availability</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="packages-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART B: BOOKING MANAGEMENT                                         -->
+      <!-- ================================================================== -->
+      <section id="tab-part-b" class="tab-panel">
+        <div class="grid-2">
+          <!-- B.1 Register Customer -->
+          <div class="card">
+            <div class="card-header">
+              <span class="subpart-tag">B.1</span>
+              <h3>Register Customer</h3>
+            </div>
+            <form id="form-register-customer" class="form-grid">
+              <div class="field">
+                <label for="cust-id">Customer ID</label>
+                <input id="cust-id" type="text" pattern="[A-Za-z0-9]+" title="Letters and numbers only" placeholder="e.g. CUST05" required />
+              </div>
+              <div class="field">
+                <label for="cust-name">Full Name</label>
+                <input id="cust-name" type="text" placeholder="e.g. Priya Menon" required />
+              </div>
+              <div class="field">
+                <label for="cust-contact">Contact Number</label>
+                <input id="cust-contact" type="text" inputmode="numeric" pattern="[0-9]{10}" title="Exactly 10 digits" placeholder="e.g. 9876501234" required />
+              </div>
+              <div class="field align-end">
+                <button type="submit" class="btn btn-primary full-width">Register Customer</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- B.2 Create Booking + B.3 Verify Availability + B.4 Cost + B.6 Seats -->
+          <div class="card">
+            <div class="card-header">
+              <span class="subpart-tag">B.2 / B.3 / B.4 / B.6</span>
+              <h3>Create New Booking</h3>
+            </div>
+            <form id="form-create-booking" class="form-grid">
+              <div class="field">
+                <label for="bk-id">Booking ID</label>
+                <input id="bk-id" type="text" pattern="[A-Za-z0-9]+" title="Letters and numbers only" placeholder="e.g. BK008" required />
+              </div>
+              <div class="field">
+                <label for="bk-cust-id">Customer</label>
+                <select id="bk-cust-id" required></select>
+              </div>
+              <div class="field">
+                <label for="bk-pkg-id">Travel Package</label>
+                <select id="bk-pkg-id" required></select>
+              </div>
+              <div class="field">
+                <label for="bk-travellers">Number of Travellers</label>
+                <input id="bk-travellers" type="number" min="1" value="1" required />
+              </div>
+              <div class="field">
+                <label for="bk-date">Booking Date</label>
+                <input id="bk-date" type="date" />
+              </div>
+              <div class="field align-end inline-row">
+                <button type="button" id="btn-check-availability" class="btn btn-secondary">
+                  Verify &amp; Estimate (B.3/B.4)
+                </button>
+                <button type="submit" class="btn btn-primary">Confirm Booking</button>
+              </div>
+            </form>
+            <div id="booking-check-result" class="check-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Registered Customers List -->
+        <div class="card">
+          <div class="card-header">
+            <span class="subpart-tag">B.1</span>
+            <h3>Registered Customers</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer ID</th>
+                  <th>Name</th>
+                  <th>Contact Number</th>
+                </tr>
+              </thead>
+              <tbody id="customers-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- All Bookings + B.5 Cancellation -->
+        <div class="card">
+          <div class="card-header">
+            <span class="subpart-tag">B.2 / B.5 / B.6</span>
+            <h3>Customer Bookings &amp; Cancellation</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Customer ID</th>
+                  <th>Package ID</th>
+                  <th>Destination</th>
+                  <th>Travellers</th>
+                  <th>Total Cost (INR)</th>
+                  <th>Booking Date</th>
+                  <th>Status</th>
+                  <th>Action (B.5)</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART C: TOURISM ANALYTICS                                          -->
+      <!-- ================================================================== -->
+      <section id="tab-part-c" class="tab-panel">
+        <!-- C.2, C.3, C.4 Highlight Cards -->
+        <div class="grid-3">
+          <div class="card metric-card">
+            <span class="subpart-tag">C.2</span>
+            <p class="metric-label">Total Booking Revenue</p>
+            <h3 id="an-total-revenue" class="metric-value">INR 0.00</h3>
+            <p class="metric-sub">Sum of all confirmed bookings</p>
+          </div>
+          <div class="card metric-card">
+            <span class="subpart-tag">C.3</span>
+            <p class="metric-label">Highest-Revenue Package</p>
+            <h3 id="an-best-package" class="metric-value">—</h3>
+            <p id="an-best-package-sub" class="metric-sub">No confirmed bookings yet</p>
+          </div>
+          <div class="card metric-card">
+            <span class="subpart-tag">C.4</span>
+            <p class="metric-label">Average Booking Value</p>
+            <h3 id="an-avg-value" class="metric-value">INR 0.00</h3>
+            <p class="metric-sub">Mean revenue per confirmed booking</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- C.1 Top 3 Popular Destinations -->
+          <div class="card">
+            <div class="card-header">
+              <span class="subpart-tag">C.1</span>
+              <h3>Top 3 Most Popular Destinations</h3>
+            </div>
+            <div id="top-destinations-list" class="bar-chart"></div>
+          </div>
+
+          <!-- C.6 Frequently Travelling Customers -->
+          <div class="card">
+            <div class="card-header between">
+              <div class="header-left">
+                <span class="subpart-tag">C.6</span>
+                <h3>Frequently Travelling Customers</h3>
+              </div>
+              <div class="inline-row compact">
+                <label for="min-bookings-input">Min bookings:</label>
+                <input id="min-bookings-input" type="number" min="1" value="2" class="tiny-input" />
+                <button id="btn-refresh-frequent" class="btn btn-secondary btn-sm">Apply</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer ID</th>
+                    <th>Name</th>
+                    <th>Bookings</th>
+                    <th>Total Spent (INR)</th>
+                  </tr>
+                </thead>
+                <tbody id="frequent-customers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- C.5 Destination-Wise Statistics -->
+        <div class="card">
+          <div class="card-header">
+            <span class="subpart-tag">C.5</span>
+            <h3>Destination-Wise Booking Statistics</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Destination</th>
+                  <th>Confirmed Bookings</th>
+                  <th>Total Travellers</th>
+                  <th>Total Revenue (INR)</th>
+                  <th>Revenue Share</th>
+                </tr>
+              </thead>
+              <tbody id="dest-stats-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART D: REPORTS & DATA MANAGEMENT                                  -->
+      <!-- ================================================================== -->
+      <section id="tab-part-d" class="tab-panel">
+        <!-- D.1, D.2, D.3, D.4 File Persistence Controls -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <span class="subpart-tag">D.1 / D.2 / D.4</span>
+              <h3>File Storage &amp; Recovery (CSV &amp; JSON)</h3>
+            </div>
+            <div class="action-stack">
+              <div class="action-row">
+                <div>
+                  <strong>[D.1] Travel Packages CSV</strong>
+                  <p>Save packages to <code>data/packages.csv</code></p>
+                </div>
+                <div class="inline-row">
+                  <button id="btn-save-csv" class="btn btn-primary btn-sm">Save CSV</button>
+                  <a href="/api/data/download/packages.csv" class="btn btn-ghost btn-sm">Download</a>
+                </div>
+              </div>
+
+              <div class="action-row">
+                <div>
+                  <strong>[D.2] Customer Bookings JSON</strong>
+                  <p>Store bookings in <code>data/bookings.json</code></p>
+                </div>
+                <div class="inline-row">
+                  <button id="btn-save-json" class="btn btn-primary btn-sm">Save JSON</button>
+                  <a href="/api/data/download/bookings.json" class="btn btn-ghost btn-sm">Download</a>
+                </div>
+              </div>
+
+              <div class="action-row">
+                <div>
+                  <strong>[D.4] Load Previous Booking Records</strong>
+                  <p>Reload packages, customers, bookings &amp; payments from disk</p>
+                </div>
+                <button id="btn-load-disk" class="btn btn-secondary btn-sm">Load From Disk</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- D.5 Monthly Booking & Revenue Report -->
+          <div class="card">
+            <div class="card-header between">
+              <div class="header-left">
+                <span class="subpart-tag">D.5</span>
+                <h3>Monthly Booking &amp; Revenue Report</h3>
+              </div>
+              <div class="inline-row">
+                <button id="btn-export-monthly" class="btn btn-primary btn-sm">Export CSV</button>
+                <a href="/api/data/download/monthly_report.csv" class="btn btn-ghost btn-sm">Download</a>
+              </div>
+            </div>
+            <div id="monthly-chart" class="bar-chart compact-chart"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Confirmed</th>
+                    <th>Cancelled</th>
+                    <th>Travellers</th>
+                    <th>Revenue (INR)</th>
+                  </tr>
+                </thead>
+                <tbody id="monthly-report-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- D.3 Payment Records -->
+        <div class="card">
+          <div class="card-header between">
+            <div class="header-left">
+              <span class="subpart-tag">D.3</span>
+              <h3>Payment Records Ledger</h3>
+            </div>
+            <div class="inline-row">
+              <button id="btn-save-payments" class="btn btn-secondary btn-sm">Save Payments JSON</button>
+              <a href="/api/data/download/payments.json" class="btn btn-ghost btn-sm">Download</a>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Payment ID</th>
+                  <th>Booking ID</th>
+                  <th>Customer ID</th>
+                  <th>Amount (INR)</th>
+                  <th>Status</th>
+                  <th>Payment Date</th>
+                </tr>
+              </thead>
+              <tbody id="payments-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

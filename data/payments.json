@@ -1,0 +1,58 @@
+[
+    {
+        "payment_id": "PAY0001",
+        "booking_id": "BK001",
+        "customer_id": "CUST01",
+        "amount": 24000.0,
+        "status": "Paid",
+        "payment_date": "2026-10-12"
+    },
+    {
+        "payment_id": "PAY0002",
+        "booking_id": "BK002",
+        "customer_id": "CUST02",
+        "amount": 45000.0,
+        "status": "Paid",
+        "payment_date": "2026-10-20"
+    },
+    {
+        "payment_id": "PAY0003",
+        "booking_id": "BK003",
+        "customer_id": "CUST01",
+        "amount": 50000.0,
+        "status": "Paid",
+        "payment_date": "2026-11-05"
+    },
+    {
+        "payment_id": "PAY0004",
+        "booking_id": "BK004",
+        "customer_id": "CUST03",
+        "amount": 48000.0,
+        "status": "Paid",
+        "payment_date": "2026-11-18"
+    },
+    {
+        "payment_id": "PAY0005",
+        "booking_id": "BK005",
+        "customer_id": "CUST02",
+        "amount": 36000.0,
+        "status": "Paid",
+        "payment_date": "2026-12-03"
+    },
+    {
+        "payment_id": "PAY0006",
+        "booking_id": "BK006",
+        "customer_id": "CUST04",
+        "amount": 27000.0,
+        "status": "Paid",
+        "payment_date": "2026-12-10"
+    },
+    {
+        "payment_id": "PAY0007",
+        "booking_id": "BK007",
+        "customer_id": "CUST01",
+        "amount": 12000.0,
+        "status": "Paid",
+        "payment_date": "2026-12-15"
+    }
+]

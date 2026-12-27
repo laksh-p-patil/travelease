@@ -1,0 +1,72 @@
+{
+    "BK001": {
+        "booking_id": "BK001",
+        "customer_id": "CUST01",
+        "package_id": "PKG101",
+        "destination": "Goa",
+        "num_travellers": 2,
+        "total_cost": 24000.0,
+        "status": "Confirmed",
+        "booking_date": "2026-10-12"
+    },
+    "BK002": {
+        "booking_id": "BK002",
+        "customer_id": "CUST02",
+        "package_id": "PKG102",
+        "destination": "Manali",
+        "num_travellers": 3,
+        "total_cost": 45000.0,
+        "status": "Confirmed",
+        "booking_date": "2026-10-20"
+    },
+    "BK003": {
+        "booking_id": "BK003",
+        "customer_id": "CUST01",
+        "package_id": "PKG105",
+        "destination": "Ladakh",
+        "num_travellers": 2,
+        "total_cost": 50000.0,
+        "status": "Confirmed",
+        "booking_date": "2026-11-05"
+    },
+    "BK004": {
+        "booking_id": "BK004",
+        "customer_id": "CUST03",
+        "package_id": "PKG101",
+        "destination": "Goa",
+        "num_travellers": 4,
+        "total_cost": 48000.0,
+        "status": "Confirmed",
+        "booking_date": "2026-11-18"
+    },
+    "BK005": {
+        "booking_id": "BK005",
+        "customer_id": "CUST02",
+        "package_id": "PKG103",
+        "destination": "Kerala",
+        "num_travellers": 2,
+        "total_cost": 36000.0,
+        "status": "Confirmed",
+        "booking_date": "2026-12-03"
+    },
+    "BK006": {
+        "booking_id": "BK006",
+        "customer_id": "CUST04",
+        "package_id": "PKG104",
+        "destination": "Jaipur",
+        "num_travellers": 3,
+        "total_cost": 27000.0,
+        "status": "Confirmed",
+        "booking_date": "2026-12-10"
+    },
+    "BK007": {
+        "booking_id": "BK007",
+        "customer_id": "CUST01",
+        "package_id": "PKG101",
+        "destination": "Goa",
+        "num_travellers": 1,
+        "total_cost": 12000.0,
+        "status": "Confirmed",
+        "booking_date": "2026-12-15"
+    }
+}
